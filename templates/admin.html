@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orders | Crave & Co.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">C</span>
+            <span>crave<span class="brand-light">&co.</span></span>
+        </a>
+
+        <a class="text-button" href="/">
+            ← Back to menu
+        </a>
+
+    </header>
+
+    <main class="admin-main">
+
+        <span class="eyebrow">ORDER MANAGEMENT</span>
+
+        <h1>Customer orders</h1>
+
+        <p class="admin-intro">
+            Orders placed through the food ordering website.
+        </p>
+
+        <div class="admin-table-wrap">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Order</th>
+                        <th>Items</th>
+                        <th>Qty</th>
+                        <th>Customer</th>
+                        <th>Address</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Placed at</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>#{{ order.id }}</td>
+
+                        <td>{{ order.product_name }}</td>
+
+                        <td>{{ order.quantity }}</td>
+
+                        <td>{{ order.customer_name }}</td>
+
+                        <td>{{ order.address }}</td>
+
+                        <td>
+                            {% if order.total_amount %}
+                                ₹{{ '%.2f'|format(order.total_amount) }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="order-status">
+                                {{ order.order_status or 'Placed' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ order.created_at or 'Earlier order' }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="no-orders">
+                            No orders yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

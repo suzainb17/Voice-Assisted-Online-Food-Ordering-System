@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crave & Co. | Food Ordering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        Freshly prepared favourites · Delivered with care
+    </div>
+
+
+    <!-- Header -->
+    <header class="main-header">
+
+        <a href="#home" class="brand">
+            <span class="brand-icon">✦</span>
+            <span>Crave <span class="brand-accent">& Co.</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Explore Menu</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <button class="cart-open-btn" id="cartOpenBtn">
+            <span>🛒</span>
+            <span>My Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
+
+                <h1>
+                    Delicious food,<br>
+                    <span>delivered to you.</span>
+                </h1>
+
+                <p>
+                    Explore your favourite dishes, discover something new
+                    and enjoy freshly prepared meals delivered with care.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#menu" class="primary-btn">
+                        Explore Menu <span>→</span>
+                    </a>
+
+                    <button class="secondary-btn" id="heroVoiceBtn">
+                        <span>🎙️</span> Order with Voice
+                    </button>
+
+                </div>
+
+                <div class="hero-trust">
+
+                    <div class="trust-item">
+                        <span>🍽️</span>
+
+                        <div>
+                            <strong>Fresh Food</strong>
+                            <small>Made with care</small>
+                        </div>
+                    </div>
+
+                    <div class="trust-item">
+                        <span>🚀</span>
+
+                        <div>
+                            <strong>Easy Ordering</strong>
+                            <small>Simple & convenient</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image-area">
+
+                <div class="hero-image-circle">
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
+                        alt="Delicious freshly prepared food"
+                    >
+                </div>
+
+                <div class="hero-floating-card hero-card-top">
+                    <span>⭐</span>
+
+                    <div>
+                        <strong>Made with love</strong>
+                        <small>Freshly prepared</small>
+                    </div>
+                </div>
+
+                <div class="hero-floating-card hero-card-bottom">
+                    <span>🥗</span>
+
+                    <div>
+                        <strong>Something delicious</strong>
+                        <small>Waiting for you</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Voice Assistant Section -->
+        <section class="voice-section" id="how-it-works">
+
+            <div class="voice-intro">
+
+                <span class="eyebrow">A SMARTER WAY TO ORDER</span>
+
+                <h2>Your voice, your order.</h2>
+
+                <p>
+                    Just speak naturally. Our voice assistant helps you
+                    explore the menu, add food to your cart and place orders.
+                </p>
+
+            </div>
+
+
+            <div class="assistant-card">
+
+                <div class="assistant-orb" id="assistantOrb">
+                    <div class="orb-inner">🎙️</div>
+                </div>
+
+
+                <div class="assistant-details">
+
+                    <span class="assistant-label">
+                        VOICE ASSISTANT
+                    </span>
+
+                    <h3 id="assistantStatus">
+                        Voice assistant is OFF
+                    </h3>
+
+                    <p id="assistantHint">
+                        Click the microphone and tell us what you would like.
+                    </p>
+
+                    <button class="mic-button" id="micBtn">
+                        <span>🎤</span>
+                        Enable Voice Assistant
+                    </button>
+
+                </div>
+
+
+                <div class="assistant-message" id="assistantMessage">
+                    Hello! What would you like to order today?
+                </div>
+
+
+                <div class="quick-prompts">
+
+                    <span>Try saying:</span>
+
+                    <button data-prompt="Show Chinese food">
+                        Chinese food
+                    </button>
+
+                    <button data-prompt="Suggest something tasty">
+                        Suggest something
+                    </button>
+
+                    <button data-prompt="Show my cart">
+                        Show my cart
+                    </button>
+
+                </div>
+
+
+                <div class="typed-command">
+
+                    <input
+                        type="text"
+                        id="typedCommand"
+                        placeholder="Or type your order here..."
+                        autocomplete="off"
+                    >
+
+                    <button id="sendCommandBtn">
+                        Send →
+                    </button>
+
+                </div>
+
+
+                <div class="pending-confirmation" id="pendingConfirmation" hidden>
+
+                    <p id="pendingText"></p>
+
+                    <div class="confirmation-buttons">
+
+                        <button class="confirm-btn" id="confirmActionBtn">
+                            Yes, confirm
+                        </button>
+
+                        <button class="cancel-btn" id="cancelActionBtn">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MADE FOR YOUR CRAVINGS</span>
+
+                    <h2>Explore our menu</h2>
+
+                    <p>
+                        Find your favourites and discover your next delicious meal.
+                    </p>
+                </div>
+
+
+                <div class="menu-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="menuSearch"
+                        placeholder="Search for food..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Category Filters -->
+            <div class="category-tabs" id="categoryTabs">
+
+                <button class="category-tab active" data-category="All">
+                    All Items
+                </button>
+
+                {% for category in categories %}
+
+                <button
+                    class="category-tab"
+                    data-category="{{ category }}"
+                >
+                    {{ category }}
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Food Cards -->
+            <div class="menu-grid" id="menuGrid">
+
+                <div class="menu-loading">
+                    Loading delicious food...
+                </div>
+
+            </div>
+
+
+            <div class="menu-empty" id="menuEmpty" hidden>
+
+                <span>🍽️</span>
+
+                <h3>No food items found</h3>
+
+                <p>
+                    Try another search or select a different category.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom CTA -->
+        <section class="bottom-cta">
+
+            <div>
+
+                <span class="eyebrow">
+                    READY FOR SOMETHING DELICIOUS?
+                </span>
+
+                <h2>Your next favourite meal is waiting.</h2>
+
+                <p>
+                    Explore the menu or simply tell our voice assistant what you want.
+                </p>
+
+            </div>
+
+            <button class="cta-voice-btn" id="bottomVoiceBtn">
+                🎙️ Order with Voice
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+
+        <a href="#home" class="brand footer-brand">
+
+            <span class="brand-icon">✦</span>
+
+            <span>
+                Crave <span class="brand-accent">& Co.</span>
+            </span>
+
+        </a>
+
+        <p>Good food brings people together.</p>
+
+        <span class="footer-copy">
+            © 2026 Crave & Co. All rights reserved.
+        </span>
+
+    </footer>
+
+
+    <!-- Cart Backdrop -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer">
+
+        <div class="drawer-header">
+
+            <div>
+
+                <span class="eyebrow">YOUR SELECTION</span>
+
+                <h2>Your Cart</h2>
+
+            </div>
+
+            <button class="drawer-close" id="cartCloseBtn">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems">
+
+            <div class="empty-cart">
+
+                <span>🛒</span>
+
+                <h3>Your cart is empty</h3>
+
+                <p>
+                    Add something delicious from our menu.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="subtotal-row">
+
+                <span>Subtotal</span>
+
+                <strong id="cartSubtotal">₹0.00</strong>
+
+            </div>
+
+            <p class="cart-note">
+                Delivery charges, if applicable, are calculated separately.
+            </p>
+
+            <button class="checkout-btn" id="checkoutBtn">
+                Proceed to Checkout →
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal" hidden>
+
+        <div class="checkout-card">
+
+            <div class="checkout-header">
+
+                <div>
+
+                    <span class="eyebrow">ALMOST THERE</span>
+
+                    <h2>Complete your order</h2>
+
+                </div>
+
+                <button class="drawer-close" id="checkoutCloseBtn">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <form id="checkoutForm">
+
+                <label for="customerName">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customer_name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+
+                <label for="customerPhone">
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    name="phone_number"
+                    placeholder="Enter your 10 digit mobile number"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+
+                <label for="customerAddress">
+                    Delivery Address
+                </label>
+
+                <textarea
+                    id="customerAddress"
+                    name="address"
+                    rows="4"
+                    placeholder="Enter your complete delivery address"
+                    autocomplete="street-address"
+                    required
+                ></textarea>
+
+
+                <div class="checkout-total-row">
+
+                    <span>Order Total</span>
+
+                    <strong id="checkoutTotal">
+                        ₹0.00
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="checkout-feedback"
+                    id="checkoutFeedback"
+                    aria-live="polite"
+                ></div>
+
+
+                <button
+                    type="submit"
+                    class="checkout-submit-btn"
+                >
+                    Place My Order →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
