@@ -1,93 +1,60 @@
 
-# Crave & Co. — Voice-Assisted Online Food Ordering System
+# Crave & Co. – Voice-Assisted Online Food Ordering System
 
-A Flask + SQLite food-ordering project with a browser voice interface, Python intent handling, category-based menu, cart and checkout.
+## About the Project
+Crave & Co. is a web-based food ordering application developed using Python Flask. It allows users to browse food items, manage their cart, and place orders with the help of a voice assistant.
 
 ## Features
+- Voice-assisted food ordering
+- Food menu with categories
+- Search food items
+- Add and remove items from cart
+- Order placement
+- Text-to-speech and speech recognition
+- SQLite database integration
+- Responsive user interface
 
-- Animated and responsive home page.
-- Separate Chinese Food, Non-Veg Food, Veg Food, Cold Drinks and Bakery Items categories.
-- Menu search and food cards.
-- Add to cart and quantity controls.
-- Voice ordering and typed commands.
-- Python-based intent recognition.
-- Food recommendations.
-- Confirmation before adding or removing food.
-- SQLite order storage.
-- Admin order list.
+## Technologies Used
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- Web Speech API
 
-## Requirements
+## Project Structure
+```text
+voice_assistant_online_food_order/
+│
+├── app.py
+├── database.db
+├── templates/
+│   └── index.html
+├── static/
+│   ├── style.css
+│   └── script.js
+└── README.md
+```
 
-- Python 3.10 or newer
-- Google Chrome recommended for voice recognition.
+## How to Run the Project
 
-## Installation
+1. Clone the repository:
+   `git clone YOUR_GITHUB_REPOSITORY_URL`
 
-1. Extract the ZIP folder.
-2. Open the project in VS Code.
-3. Open the terminal.
+2. Open the project folder.
 
-Create virtual environment:
+3. Install dependencies:
+   `pip install Flask`
 
-    python -m venv venv
+4. Run the application:
+   `python app.py`
 
-Activate environment:
+5. Open your browser and visit:
+   `http://127.0.0.1:5000/`
 
-    venv\Scripts\activate
+## Project Name
+Crave & Co.
 
-Install requirements:
-
-    pip install -r requirements.txt
-
-Run application:
-
-    python app.py
-
-Open browser:
-
-    http://127.0.0.1:5000
-
-Admin page:
-
-    http://127.0.0.1:5000/admin
-
-## Voice Commands
-
-- Hello
-- Show Chinese food
-- Show non veg food
-- Show bakery items
-- I want chicken biryani
-- Add two veg momos
-- Remove burger
-- Show my cart
-- What is my total?
-- Suggest something tasty
-- Place my order
-
-## Basic AI / NLP
-
-The browser converts speech into text.
-
-The text is sent to Flask through the /api/assistant endpoint.
-
-Python processes the text, identifies the customer's intent and returns an action.
-
-The frontend performs the requested action only after confirmation where required.
-
-This is a lightweight rule-based NLP assistant, not a trained large language model.
-
-## Database
-
-SQLite stores customer orders.
-
-Existing order records are preserved. New columns are added automatically when the application starts.
-
-## Notes
-
-- Allow microphone access in Chrome.
-- Voice recognition requires browser support.
-- Typed commands are available as an alternative.
-- Food images require an internet connection.
-- Login is currently a placeholder.
-- Online payment is not implemented.
+## Developer
+Suzain Bargir
